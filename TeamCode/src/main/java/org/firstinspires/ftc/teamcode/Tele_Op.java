@@ -8,11 +8,13 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 public class Tele_Op extends LinearOpMode {
     driveTrain drive_train;
     frontFeeder feeder;
+    shooterMotor shooter;
 
     @Override
     public void runOpMode() throws InterruptedException {
         drive_train = new driveTrain(hardwareMap);
         feeder = new frontFeeder(hardwareMap);
+        shooter = new shooterMotor(hardwareMap);
         waitForStart();
 
         if (isStopRequested()) return;
