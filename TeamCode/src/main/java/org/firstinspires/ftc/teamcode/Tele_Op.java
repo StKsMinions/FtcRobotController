@@ -11,7 +11,7 @@ public class Tele_Op extends LinearOpMode {
 
     @Override
     public void runOpMode() throws InterruptedException {
-//        drive_train = new driveTrain(hardwareMap);
+        drive_train = new driveTrain(hardwareMap);
         feeder = new frontFeeder(hardwareMap);
         waitForStart();
 
