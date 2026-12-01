@@ -26,6 +26,8 @@ public class Tele_Op extends LinearOpMode {
             boolean rightBumper = gamepad1.right_bumper;
             if (rightBumper){
                 feeder.activateCollection();
+            } else {
+                feeder.deactivateCollection();
             }
         }
     }
