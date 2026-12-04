@@ -9,7 +9,7 @@ public class frontFeeder {
     public frontFeeder(HardwareMap hwMap) {
         // Declare our motors
         // Make sure your ID's match your configuration
-        feederMotor = hwMap.get(DcMotorSimple.class,"test");
+        feederMotor = hwMap.get(DcMotorSimple.class,"Feeder");
     }
 
     public void activateCollection(){
