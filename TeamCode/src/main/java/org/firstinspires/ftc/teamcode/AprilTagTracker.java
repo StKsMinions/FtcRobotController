@@ -3,13 +3,9 @@ package org.firstinspires.ftc.teamcode;
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.robotcore.external.hardware.camera.BuiltinCameraDirection;
-import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraCompatibilityManager;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
@@ -39,9 +35,6 @@ public class AprilTagTracker{
     // See visionPortal.java read back the location of the april tap
     public void locate_april_tags() {
 
-        // See ConceptAprilTag.java for how to add a camera compatibility quirk
-        initAprilTag();
-
         // Wait for the DS start button to be touched.
         telemetry.addData("DS preview on/off", "3 dots, Camera Stream");
         telemetry.addData(">", "Touch START to start OpMode");
@@ -63,9 +56,9 @@ public class AprilTagTracker{
     }   // end method runOpMode()
 
     /**
-     * Initialize the AprilTag processor.
+     * Initialize the AprilTagTracker processor.
      */
-    private void initAprilTag(HardwareMap hwMap) {
+    private AprilTagTracker (HardwareMap hwMap) {
 
         // Create the AprilTag processor the easy way.
         aprilTag = AprilTagProcessor.easyCreateWithDefaults();
