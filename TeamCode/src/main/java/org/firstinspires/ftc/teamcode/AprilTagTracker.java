@@ -33,7 +33,7 @@ public class AprilTagTracker{
      */
     private VisionPortal visionPortal;
 
-    
+    // See visionPortal.java read back the location of the april tap
     public void locate_april_tags() {
 
         // See ConceptAprilTag.java for how to add a camera compatibility quirk
@@ -58,7 +58,6 @@ public class AprilTagTracker{
             }
 
             // Share the CPU.
-            sleep(20);
         }
 
         // Save more CPU resources when camera is no longer needed.
