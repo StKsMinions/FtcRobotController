@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -17,7 +18,7 @@ import java.util.List;
 
 
 @TeleOp(name = "Concept: AprilTagTracker", group = "Concept")
-
+@Disabled
 public class AprilTagTracker{
 
     private static final boolean USE_WEBCAM = true;  // true for webcam, false for phone camera
