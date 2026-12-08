@@ -34,7 +34,8 @@ public class AprilTagTracker{
     private VisionPortal visionPortal;
 
     // See visionPortal.java read back the location of the april tap
-    public void locate_april_tags() {
+    public AprilTagInfo locate_april_tags() {
+        AprilTagInfo TagInfo;
 
         // Wait for the DS start button to be touched.
         telemetry.addData("DS preview on/off", "3 dots, Camera Stream");
@@ -47,19 +48,18 @@ public class AprilTagTracker{
             telemetry.update();
 
 
-
             // Share the CPU.
         }
 
         // Save more CPU resources when camera is no longer needed.
         visionPortal.close();
-
-    }   // end method runOpMode()
-
+        // end method runOpMode()
+        return TagInfo;
+    }
     /**
      * Initialize the AprilTagTracker processor.
      */
-    private AprilTagTracker (HardwareMap hwMap) {
+    public AprilTagTracker (HardwareMap hwMap) {
 
         // Create the AprilTag processor the easy way.
         aprilTag = AprilTagProcessor.easyCreateWithDefaults();
