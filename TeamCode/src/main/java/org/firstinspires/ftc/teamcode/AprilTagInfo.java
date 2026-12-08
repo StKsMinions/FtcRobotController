@@ -1,9 +1,9 @@
 package org.firstinspires.ftc.teamcode;
 
 public class AprilTagInfo {
-    int range;
+    double range;
 
-    int xLocation;
+    double xLocation;
 
-    int targetHeight;
+    double targetHeight;
 }
