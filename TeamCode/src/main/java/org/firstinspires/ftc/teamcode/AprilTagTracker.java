@@ -19,7 +19,7 @@ import java.util.List;
 
 @TeleOp(name = "Concept: AprilTagTracker", group = "Concept")
 @Disabled
-public class AprilTagTracker{
+public class AprilTagTracker {
 
     private static final boolean USE_WEBCAM = true;  // true for webcam, false for phone camera
 
@@ -35,7 +35,7 @@ public class AprilTagTracker{
 
     // See visionPortal.java read back the location of the april tap
     public AprilTagInfo locate_april_tags() {
-        AprilTagInfo TagInfo;
+        AprilTagInfo TagInfo = null;
 
         // Wait for the DS start button to be touched.
         telemetry.addData("DS preview on/off", "3 dots, Camera Stream");
@@ -54,8 +54,10 @@ public class AprilTagTracker{
         // Save more CPU resources when camera is no longer needed.
         visionPortal.close();
         // end method runOpMode()
+        class AprilTagInfo{}
         return TagInfo;
     }
+
     /**
      * Initialize the AprilTagTracker processor.
      */
@@ -73,7 +75,7 @@ public class AprilTagTracker{
      */
     private AprilTagInfo telemetryAprilTag() {
         AprilTagInfo TagInfo;
-    TagInfo = new AprilTagInfo();
+        TagInfo = new AprilTagInfo();
         List<AprilTagDetection> currentDetections = aprilTag.getDetections();
         // Step through the list of detections and display info for each one.
         for (AprilTagDetection detection : currentDetections) {
@@ -83,7 +85,8 @@ public class AprilTagTracker{
                 if (singleDet.metadata != null) {
                     TagInfo.range = detection.ftcPose.range;
                     TagInfo.xLocation = detection.ftcPose.x;
-                    TagInfo.targetHeight = detection.ftcPose.z;;
+                    TagInfo.targetHeight = detection.ftcPose.z;
+                    ;
                     telemetry.addLine(String.format("\n==== (ID %d) %s", singleDet.id, singleDet.metadata.name));
                     telemetry.addLine(String.format("XYZ %6.1f %6.1f %6.1f  (inch)", detection.ftcPose.x, detection.ftcPose.y, detection.ftcPose.z));
                     telemetry.addLine(String.format("PRY %6.1f %6.1f %6.1f  (deg)", detection.ftcPose.pitch, detection.ftcPose.roll, detection.ftcPose.yaw));
@@ -93,10 +96,11 @@ public class AprilTagTracker{
                     telemetry.addLine(String.format("\n==== (ID %d) Unknown", singleDet.id));
                     telemetry.addLine(String.format("Center %6.0f %6.0f   (pixels)", singleDet.center.x, singleDet.center.y));
                 }
-            }  else {
+            } else {
                 TagInfo.range = detection.ftcPose.range;
                 TagInfo.xLocation = detection.ftcPose.x;
-                TagInfo.targetHeight = detection.ftcPose.z;;
+                TagInfo.targetHeight = detection.ftcPose.z;
+                ;
                 AprilTagClusterDetection clusterDet = (AprilTagClusterDetection) detection;
                 telemetry.addLine(String.format("\n==== Tag Cluster (%s)", clusterDet.metadata.name));
                 telemetry.addLine(String.format("Percent tags found: %d", clusterDet.percentClusterFound));
@@ -111,6 +115,8 @@ public class AprilTagTracker{
         telemetry.addLine("PRY = Pitch, Roll & Yaw (XYZ Rotation)");
         telemetry.addLine("RBE = Range, Bearing & Elevation");
 
+
+        return TagInfo;
     }   // end method telemetryAprilTag()
 
 }   // end class
