@@ -20,10 +20,10 @@ public class Auto_mode extends LinearOpMode {
         waitForStart();
         if (opModeIsActive()) {
 
-            // Robot drives forward 700 milliseconds to no longer touch the wall
+            // Robot drives forward 2000 milliseconds to no longer touch the wall
             autoTimer.reset();
-            while (autoTimer.milliseconds() <= 700 && opModeIsActive()) {
-                drive_train.moverobot(3, 0, 0 );
+            while (autoTimer.milliseconds() <= 2000 && opModeIsActive()) {
+                drive_train.moverobot(.25, 0, 0 );
             }
             drive_train.moverobot(0, 0, 0);
         }
