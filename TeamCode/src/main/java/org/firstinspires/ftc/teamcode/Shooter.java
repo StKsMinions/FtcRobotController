@@ -12,11 +12,11 @@ public class Shooter {
         // Make sure your ID's match your configuration
         ShooterMotor = hwMap.get(DcMotorSimple.class, "Shooter");
     }
-    public void Spinup(){
+    public void spinup(){
 
         ShooterMotor.setPower(1);
     }
-    public void Spindown(){
+    public void spindown(){
 
         ShooterMotor.setPower(0);
     }

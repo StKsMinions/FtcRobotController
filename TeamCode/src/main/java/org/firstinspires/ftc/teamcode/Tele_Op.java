@@ -35,8 +35,9 @@ public class Tele_Op extends LinearOpMode {
             }
             boolean leftBumper = gamepad1.left_bumper;
             if (leftBumper) {
-            AprilTagInfo tagInfo;
-                tagInfo = Tracker.locate_april_tags();
+                shooter.spinup();
+            } else {
+                shooter.spindown();
             }
         }
     }
